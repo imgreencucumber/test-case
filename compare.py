@@ -10,6 +10,16 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
 from pathlib import Path
 
 
+OUTPUT_NAMES = ("report.json", "comparison.csv", "issues.csv", "duplicates.csv")
+
+
+def validate_output_directory(directory: Path, inputs) -> None:
+    """Keep every entry point from overwriting one of its input files."""
+    resolved = {Path(path).resolve() for path in inputs}
+    if any((directory / name).resolve() in resolved for name in OUTPUT_NAMES):
+        raise ValueError("Результаты не должны перезаписывать входные файлы")
+
+
 @dataclass
 class Record:
     line: int
@@ -203,10 +213,10 @@ def main(argv=None) -> int:
     parser.add_argument("--out", type=Path, default=Path("results"), help="Папка результатов (по умолчанию results)")
     parser.add_argument("--encoding", default="utf-8-sig", help="Кодировка обоих входных CSV (например cp1251)")
     args = parser.parse_args(argv)
-    output_names = ("report.json", "comparison.csv", "issues.csv", "duplicates.csv")
-    if any((args.out / name).resolve() in {args.catalog.resolve(), args.supplier.resolve()}
-           for name in output_names):
-        parser.error("Результаты не должны перезаписывать входные файлы")
+    try:
+        validate_output_directory(args.out, (args.catalog, args.supplier))
+    except ValueError as error:
+        parser.error(str(error))
     try:
         report = compare(args.catalog, args.supplier, args.encoding)
         write_outputs(report, args.out)

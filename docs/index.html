@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сравнение каталога и прайса: цены за штуку, остатки, новые позиции и ошибки.">
+  <title>Каталог и прайс · ПБМ</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="container topbar-inner"><a class="brand" href="./"><span class="brand-mark">ПБМ</span><span>Инструменты каталога</span></a><a class="source-link" href="https://github.com/imgreencucumber/test-case">Исходный код</a></div></header>
+  <main class="container">
+    <section class="intro"><div><p class="eyebrow">СРАВНЕНИЕ CSV</p><h1>Каталог и новый прайс</h1><p class="lead">Найдите новые товары, изменения цен и остатков.<br>Спорные строки останутся на проверке.</p></div><div class="privacy"><span class="privacy-icon" aria-hidden="true">✓</span><div><strong>Файлы остаются у вас</strong><p>Обработка в браузере.<br>Загружать CSV на сервер не нужно.</p></div></div></section>
+    <section class="card upload-card" aria-label="Входные файлы">
+      <div class="section-heading"><h2>Выберите файлы</h2><button id="demo" class="button secondary">Открыть пример задания</button></div>
+      <div class="file-grid">
+        <div class="file-box"><span class="file-tag">ТЕКУЩИЕ ДАННЫЕ</span><label for="catalog">Каталог</label><p>Артикул · цена штуки · остаток штук</p><input id="catalog" type="file" accept=".csv,text/csv"><span class="file-name" id="catalog-name">Файл ещё не выбран</span></div>
+        <div class="file-box"><span class="file-tag">ДАННЫЕ ПОСТАВЩИКА</span><label for="supplier">Новый прайс</label><p>Артикул · название · цена упаковки · штук · упаковок</p><input id="supplier" type="file" accept=".csv,text/csv"><span class="file-name" id="supplier-name">Файл ещё не выбран</span></div>
+      </div>
+      <div class="run-bar"><div class="format"><label for="encoding">Кодировка</label><select id="encoding"><option value="utf-8-sig">UTF-8</option><option value="cp1251">Windows-1251</option></select><span>CSV без заголовков, разделитель <code>;</code></span></div><button id="compare" class="button primary">Сравнить файлы</button></div>
+      <p class="runtime-note">Обработка на JavaScript. Денежные расчёты выполняются точно, с округлением до копеек.</p>
+    </section>
+    <div id="notice" class="notice" role="status" aria-live="polite">Выберите два CSV или откройте пример с готовыми данными.</div>
+    <section id="results" hidden aria-label="Результат сравнения">
+      <div class="summary" id="summary"></div>
+      <section class="card result-card">
+        <div class="section-heading results-heading"><div><h2>Результат сравнения</h2><p id="totals" class="muted"></p></div><div class="downloads"><label class="sr-only" for="download-type">Файл для скачивания</label><select id="download-type"><option value="comparison.csv">Сравнение · CSV</option><option value="issues.csv">Ошибки · CSV</option><option value="duplicates.csv">Дубли · CSV</option><option value="report.json">Полный отчёт · JSON</option></select><button id="download" class="button secondary">Скачать</button></div></div>
+        <div class="tabs" role="tablist" aria-label="Разделы отчёта"><button id="tab-items" role="tab" aria-selected="true" aria-controls="report-panel" data-tab="items">Позиции</button><button id="tab-issues" role="tab" aria-selected="false" aria-controls="report-panel" data-tab="issues">Ошибки и конфликты</button><button id="tab-duplicates" role="tab" aria-selected="false" aria-controls="report-panel" data-tab="duplicates">Одинаковые дубли</button></div>
+        <div class="filters"><label class="sr-only" for="search">Поиск по артикулу или названию</label><input id="search" type="search" placeholder="Поиск по артикулу или названию"><label class="sr-only" for="status">Статус позиции</label><select id="status"><option value="all">Все статусы</option><option value="new">Новые</option><option value="changed">Изменённые</option><option value="unchanged">Без изменений</option><option value="review">На проверку</option><option value="missing_from_price">Нет в прайсе</option></select><span id="shown" class="muted" aria-live="polite"></span></div>
+        <div id="report-panel" role="tabpanel" aria-labelledby="tab-items" tabindex="0"><div class="table-scroll"><table id="table"><thead></thead><tbody></tbody></table></div><p id="empty" class="empty" hidden>По вашему запросу ничего не найдено.</p></div>
+        <div class="table-footer">Цены в рублях за штуку, остатки в штуках. «—» означает отсутствие согласованного значения.</div>
+      </section>
+    </section>
+    <section class="help"><h2>Как читать результат</h2><div class="help-grid"><p><strong>На проверку</strong>Конфликтующие дубли, пустая цена и некорректная упаковка не получают новых значений автоматически.</p><p><strong>Недоступен</strong>Нулевой остаток допустим, но товар помечается как недоступный для публикации.</p><p><strong>Одинаковые дубли</strong>Учитываются один раз. Остатки не суммируются, номера исходных строк сохраняются.</p></div></section>
+  </main>
+  <footer class="container footer"><span>Тестовое задание ООО «ПБМ» · вымышленные данные</span><span>JavaScript · точные расчёты · обработка на вашем устройстве</span></footer>
+</body>
+</html>
