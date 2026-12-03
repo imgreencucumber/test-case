@@ -1,0 +1,9 @@
+﻿sku;name;status;changes;old_unit_price;new_unit_price;old_stock_units;new_stock_units;publication_status;can_publish;catalog_lines;supplier_lines
+PBM-101;Свеча;changed;"[""price"", ""stock""]";240.00;260.00;6;9;available;true;[1];[1, 10]
+PBM-205;Трос;changed;"[""price"", ""stock""]";220.00;240.00;2;20;available;true;[2];[2]
+PBM-310;;review;[];1050.00;;4;;review;false;[3];[3, 4]
+PBM-410;Колодки;changed;"[""stock"", ""availability""]";900.00;900.00;3;0;unavailable;false;[4];[5]
+PBM-520;;review;[];1450.00;;2;;review;false;[5];[6]
+PBM-700;Фильтр;unchanged;[];600.00;600.00;8;8;available;true;[6];[7]
+PBM-810;Грипсы;new;[];;1790.00;;4;available;true;[];[8]
+PBM-820;;review;[];;;;;review;false;[];[9]

@@ -1,0 +1,246 @@
+{
+  "inputs": {
+    "catalog": "data\\catalog.csv",
+    "supplier": "data\\supplier.csv",
+    "encoding": "utf-8-sig"
+  },
+  "summary": {
+    "catalog_rows": 6,
+    "supplier_rows": 10,
+    "unique_skus": 8,
+    "new": 1,
+    "changed": 3,
+    "unchanged": 1,
+    "review": 3,
+    "missing_from_price": 0,
+    "issues": 3,
+    "duplicates_ignored": 1
+  },
+  "items": [
+    {
+      "sku": "PBM-101",
+      "name": "Свеча",
+      "status": "changed",
+      "changes": [
+        "price",
+        "stock"
+      ],
+      "old_unit_price": "240.00",
+      "new_unit_price": "260.00",
+      "old_stock_units": 6,
+      "new_stock_units": 9,
+      "publication_status": "available",
+      "can_publish": true,
+      "catalog_lines": [
+        1
+      ],
+      "supplier_lines": [
+        1,
+        10
+      ]
+    },
+    {
+      "sku": "PBM-205",
+      "name": "Трос",
+      "status": "changed",
+      "changes": [
+        "price",
+        "stock"
+      ],
+      "old_unit_price": "220.00",
+      "new_unit_price": "240.00",
+      "old_stock_units": 2,
+      "new_stock_units": 20,
+      "publication_status": "available",
+      "can_publish": true,
+      "catalog_lines": [
+        2
+      ],
+      "supplier_lines": [
+        2
+      ]
+    },
+    {
+      "sku": "PBM-310",
+      "name": "",
+      "status": "review",
+      "changes": [],
+      "old_unit_price": "1050.00",
+      "new_unit_price": null,
+      "old_stock_units": 4,
+      "new_stock_units": null,
+      "publication_status": "review",
+      "can_publish": false,
+      "catalog_lines": [
+        3
+      ],
+      "supplier_lines": [
+        3,
+        4
+      ]
+    },
+    {
+      "sku": "PBM-410",
+      "name": "Колодки",
+      "status": "changed",
+      "changes": [
+        "stock",
+        "availability"
+      ],
+      "old_unit_price": "900.00",
+      "new_unit_price": "900.00",
+      "old_stock_units": 3,
+      "new_stock_units": 0,
+      "publication_status": "unavailable",
+      "can_publish": false,
+      "catalog_lines": [
+        4
+      ],
+      "supplier_lines": [
+        5
+      ]
+    },
+    {
+      "sku": "PBM-520",
+      "name": "",
+      "status": "review",
+      "changes": [],
+      "old_unit_price": "1450.00",
+      "new_unit_price": null,
+      "old_stock_units": 2,
+      "new_stock_units": null,
+      "publication_status": "review",
+      "can_publish": false,
+      "catalog_lines": [
+        5
+      ],
+      "supplier_lines": [
+        6
+      ]
+    },
+    {
+      "sku": "PBM-700",
+      "name": "Фильтр",
+      "status": "unchanged",
+      "changes": [],
+      "old_unit_price": "600.00",
+      "new_unit_price": "600.00",
+      "old_stock_units": 8,
+      "new_stock_units": 8,
+      "publication_status": "available",
+      "can_publish": true,
+      "catalog_lines": [
+        6
+      ],
+      "supplier_lines": [
+        7
+      ]
+    },
+    {
+      "sku": "PBM-810",
+      "name": "Грипсы",
+      "status": "new",
+      "changes": [],
+      "old_unit_price": null,
+      "new_unit_price": "1790.00",
+      "old_stock_units": null,
+      "new_stock_units": 4,
+      "publication_status": "available",
+      "can_publish": true,
+      "catalog_lines": [],
+      "supplier_lines": [
+        8
+      ]
+    },
+    {
+      "sku": "PBM-820",
+      "name": "",
+      "status": "review",
+      "changes": [],
+      "old_unit_price": null,
+      "new_unit_price": null,
+      "old_stock_units": null,
+      "new_stock_units": null,
+      "publication_status": "review",
+      "can_publish": false,
+      "catalog_lines": [],
+      "supplier_lines": [
+        9
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "source": "supplier",
+      "sku": "PBM-520",
+      "lines": [
+        6
+      ],
+      "code": "invalid_row",
+      "message": "Цена упаковки: пустое или нечисловое значение",
+      "raw_rows": [
+        [
+          "PBM-520",
+          "Звезда",
+          "",
+          "1",
+          "3"
+        ]
+      ]
+    },
+    {
+      "source": "supplier",
+      "sku": "PBM-820",
+      "lines": [
+        9
+      ],
+      "code": "invalid_row",
+      "message": "Штук в упаковке: требуется положительное число",
+      "raw_rows": [
+        [
+          "PBM-820",
+          "Рычаг",
+          "300",
+          "0",
+          "3"
+        ]
+      ]
+    },
+    {
+      "source": "supplier",
+      "sku": "PBM-310",
+      "lines": [
+        3,
+        4
+      ],
+      "code": "conflicting_duplicate",
+      "message": "Разные данные одного артикула; весь артикул требует проверки",
+      "raw_rows": [
+        [
+          "PBM-310",
+          "Цепь",
+          "1100",
+          "1",
+          "5"
+        ],
+        [
+          "PBM-310",
+          "Цепь",
+          "1180",
+          "1",
+          "5"
+        ]
+      ]
+    }
+  ],
+  "duplicates": [
+    {
+      "source": "supplier",
+      "sku": "PBM-101",
+      "kept_line": 1,
+      "duplicate_lines": [
+        10
+      ]
+    }
+  ]
+}
